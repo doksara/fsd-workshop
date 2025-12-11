@@ -1,0 +1,65 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite"],
+  "files": {
+    "includes": [
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "!src/routeTree.gen.ts",
+      "!vite.config.ts",
+      "!components.json",
+      "!.cta.json",
+      "!tsconfig.json",
+      "!.dependency-cruiser.cjs"
+    ]
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [":PACKAGE:", "@/**", ":BLANK_LINE:", "./**", "../**"]
+          }
+        }
+      }
+    }
+  },
+  "linter": {
+    "rules": {
+      "correctness": {
+        "useParseIntRadix": "off"
+      },
+      "performance": {
+        "noImgElement": "off",
+        "noBarrelFile": "off",
+        "noNamespaceImport": "off"
+      },
+      "nursery": {
+        "useImageSize": "off",
+        "useConsistentTypeDefinitions": "off"
+      },
+      "style": {
+        "noMagicNumbers": "off",
+        "noNestedTernary": "off",
+        "useNamingConvention": "off",
+        "useBlockStatements": "off",
+        "useFilenamingConvention": "off",
+        "useConsistentObjectDefinitions": "off",
+        "noNonNullAssertion": "off"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "off",
+        "noUnknownAtRules": "off",
+        "noExplicitAny": "off"
+      },
+      "a11y": {
+        "useValidAnchor": "off"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": "off",
+        "useOptionalChain": "off"
+      }
+    }
+  }
+}

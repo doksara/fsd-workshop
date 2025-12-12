@@ -1,9 +1,5 @@
-import type {
-  CustomerInfo,
-  UpdateCustomerInfo,
-} from "@/pages/Checkout/interface";
+import { postJson } from "@/shared/api/http";
 import type { Order } from "@/types";
-import { postJson } from "@/utils";
 
 import * as routes from "./routes";
 
@@ -25,8 +21,3 @@ export const createOrder = (payload: CreateOrderPayload) =>
 
 export const createOrderItem = (payload: CreateOrderItemPayload) =>
   postJson<OrderItem[]>(routes.orderItem(), payload);
-
-export const createCustomerInformation = (
-  userId: string,
-  data: UpdateCustomerInfo
-) => postJson<CustomerInfo>(routes.updateCustomerInformation(userId), data);

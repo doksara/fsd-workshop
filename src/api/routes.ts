@@ -14,9 +14,3 @@ export const orderItem = () => "/order_item";
 
 export const getOrders = (userId: string) =>
   `/order?userId=eq.${userId}&select=*,order_item(id,quantity,product(*))`;
-
-export const getCustomerInformation = (userId: string) =>
-  `/customer_info?userId=eq.${userId}&select=*`;
-
-export const updateCustomerInformation = (userId: string) =>
-  `/customer_info?userId=eq.${userId}`;

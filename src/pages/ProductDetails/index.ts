@@ -1,1 +1,1 @@
-export { ProductDetails } from "./ProductDetails";
+export { ProductDetails } from "./ui/ProductDetails";
